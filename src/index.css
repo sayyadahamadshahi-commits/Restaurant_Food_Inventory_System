@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: 248 250 252;
+  --color-panel: 255 255 255;
+  --color-line: 226 232 240;
+  --color-ink-900: 15 23 42;
+  --color-ink-700: 51 65 85;
+  --color-ink-500: 100 116 139;
+  --color-ink-300: 203 213 225;
+  --color-brand-50: 239 244 255;
+  --color-brand-100: 219 230 254;
+  --color-brand-500: 37 99 235;
+  --color-brand-600: 29 78 216;
+  --color-brand-700: 30 64 175;
+  --color-good-50: 236 253 245;
+  --color-good-100: 209 250 229;
+  --color-good-500: 16 185 129;
+  --color-good-600: 5 150 105;
+  --color-good-700: 4 120 87;
+  --color-warn-50: 255 251 235;
+  --color-warn-100: 254 243 199;
+  --color-warn-500: 245 158 11;
+  --color-warn-600: 217 119 6;
+  --color-warn-700: 180 83 9;
+  --color-bad-50: 254 242 242;
+  --color-bad-100: 254 226 226;
+  --color-bad-500: 239 68 68;
+  --color-bad-600: 220 38 38;
+  --color-bad-700: 185 28 28;
+}
+
+.dark {
+  --color-canvas: 11 18 32;
+  --color-panel: 18 27 46;
+  --color-line: 37 50 74;
+  --color-ink-900: 241 245 249;
+  --color-ink-700: 203 213 225;
+  --color-ink-500: 148 163 184;
+  --color-ink-300: 71 85 105;
+  --color-brand-50: 27 39 64;
+  --color-brand-100: 35 51 86;
+  --color-brand-500: 59 130 246;
+  --color-brand-600: 37 99 235;
+  --color-brand-700: 147 197 253;
+  --color-good-50: 15 42 34;
+  --color-good-100: 21 57 46;
+  --color-good-500: 52 211 153;
+  --color-good-600: 16 185 129;
+  --color-good-700: 110 231 183;
+  --color-warn-50: 42 35 15;
+  --color-warn-100: 58 48 21;
+  --color-warn-500: 251 191 36;
+  --color-warn-600: 245 158 11;
+  --color-warn-700: 252 211 77;
+  --color-bad-50: 42 21 21;
+  --color-bad-100: 58 27 27;
+  --color-bad-500: 248 113 113;
+  --color-bad-600: 239 68 68;
+  --color-bad-700: 252 165 165;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink-900));
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-ink-300));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+@keyframes rfis-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast-in {
+  animation: rfis-toast-in 0.18s ease-out;
+}
+@keyframes rfis-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-modal-in {
+  animation: rfis-modal-in 0.16s ease-out;
+}
+@keyframes rfis-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: rfis-fade-in 0.15s ease-out;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-area { display: block !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .print-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+}
